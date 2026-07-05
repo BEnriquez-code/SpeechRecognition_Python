@@ -48,6 +48,28 @@ def take_command():
         except sr.RequestError:
             print("System: API unavailable.")
             return ""
+def get_weather():
+    url = "https://api.open-meteo.com/v1/forecast"
+
+    try:
+        geo_response = requests.get("http://ip-api.com/json/").json()
+
+        if geo_response.get("status") == "success":
+            lat = geo_response.get("lat")
+            lon = geo_response.get("lon")
+            city = geo_response.get("city")
+            print(f"System: Detected location: {city} {lat} {lon}")
+
+        params = {
+            "latitude": 40.76,
+            "longitude": -111.89,
+            "hourly": ["temperature_2m", "precipitation", "wind_speed_10m"],
+            "current": ["temperature_2m", "relative_humidity_2m"],
+        }
+        try:
+            responses = openmeteo.weather_api(url, params=params)
+            response = responses[0]
+            current = response.Current()
 
             current_temp = round(current.Variables(0).Value(), 1)
             current_humidity = round(current.Variables(1).Value())
