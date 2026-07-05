@@ -49,7 +49,19 @@ def take_command():
             print("System: API unavailable.")
             return ""
 
-    #return input("You (type your command): ").lower()
+            current_temp = round(current.Variables(0).Value(), 1)
+            current_humidity = round(current.Variables(1).Value())
+
+            weather_report = f"The current temperature is {current_temp} degrees Celsius, with a relative humidity of {current_humidity} percent."
+            return weather_report
+
+        except Exception as e:
+            print(f"Weather API Error: {e}")
+            return "Sorry, I am currently unable to retrieve the weather data."
+    except Exception as e:
+        print(e)
+
+
 
 def run_assistant():
     wish_user()
