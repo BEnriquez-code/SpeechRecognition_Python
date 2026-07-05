@@ -30,6 +30,7 @@ def wish_user():
 def take_command():
     with sr.Microphone() as source:
         print("Listening")
+        r.adjust_for_ambient_noise(source, 0.5)
         audio_text = r.listen(source)
         print("Processing...")
         # recoginze_() method will throw a request
