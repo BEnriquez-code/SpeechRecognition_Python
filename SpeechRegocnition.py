@@ -118,6 +118,11 @@ def run_assistant():
             speak("Opening Spotify...")
             webbrowser.open("https://open.spotify.com/")
 
+        elif 'weather' in query:
+            speak('Checking weather..')
+            weather_text = get_weather()
+            speak(weather_text)
+
         elif 'time' in query:
             strTime = datetime.datetime.now().strftime("%H:%M:%S")
             speak(f"The current time is {strTime}")
