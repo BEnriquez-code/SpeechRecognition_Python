@@ -5,6 +5,8 @@ import wikipedia
 import webbrowser
 import os
 import pyjokes
+import requests
+import openmeteo_requests
 
 r = sr.Recognizer()
 
