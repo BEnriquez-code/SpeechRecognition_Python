@@ -9,6 +9,7 @@ import requests
 import openmeteo_requests
 
 r = sr.Recognizer()
+openmeteo = openmeteo_requests.Client()
 
 def speak(text):
     print(f"Assistant: {text}")
