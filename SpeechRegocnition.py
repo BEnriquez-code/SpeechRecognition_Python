@@ -93,8 +93,6 @@ def run_assistant():
     while True:
         query = take_command()
 
-        if not query:
-            continue
 
         if 'what is' in query:
             speak("Searching Wikipedia...")
@@ -126,7 +124,6 @@ def run_assistant():
         elif 'time' in query:
             strTime = datetime.datetime.now().strftime("%H:%M:%S")
             speak(f"The current time is {strTime}")
-
 
         elif 'joke' in query:
             joke = pyjokes.get_joke()
