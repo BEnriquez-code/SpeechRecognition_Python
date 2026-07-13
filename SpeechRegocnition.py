@@ -78,7 +78,7 @@ def get_weather():
             current_temp = round(current.Variables(0).Value(), 1)
             current_humidity = round(current.Variables(1).Value())
 
-            weather_report = f"The current temperature is {current_temp} degrees Celsius, with a relative humidity of {current_humidity} percent."
+            weather_report = f"The current temperature is {current_temp} degrees Fahrenheit, with a relative humidity of {current_humidity} percent."
             return weather_report
 
         except Exception as e:
