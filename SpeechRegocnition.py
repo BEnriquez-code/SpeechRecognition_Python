@@ -68,6 +68,7 @@ def get_weather():
             "longitude": -111.89,
             "hourly": ["temperature_2m", "precipitation", "wind_speed_10m"],
             "current": ["temperature_2m", "relative_humidity_2m"],
+            "temperature_unit" : "fahrenheit",
         }
         try:
             responses = openmeteo.weather_api(url, params=params)
