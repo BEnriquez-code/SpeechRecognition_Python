@@ -105,6 +105,28 @@ def get_weather():
     except Exception as e:
         print(e)
 
+def get_nasa_picture_of_day():
+    url = "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY"
+    try:
+        nasa_response = requests.get(url)
+        if nasa_response.status_code == 200:
+            data = nasa_response.json()
+            title = data.get("title", "NASA Astronomy Picture of the Day")
+            media_url = data.get("url")
+            media_type = data.get("media_type", "image")
+
+            if media_url:
+                webbrowser.open_new(media_url)
+                return f"Opening NASA's Astronomy Picture of the Day titled: {title}"
+            else:
+                return "Could not find the image URL in NASA's response"
+        else:
+            return "Failed to fetch data from NASA API"
+
+    except Exception as e:
+        print(f"Nasa image API Error: {e}")
+        return "Sorry, I am unable to retrieve NASA images"
+
 
 
 def run_assistant():
