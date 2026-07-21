@@ -158,7 +158,7 @@ def run_assistant():
             webbrowser.open("https://open.spotify.com/")
 
         elif 'weather' in query:
-            speak('Checking weather..')
+            speak('Checking weather...')
             weather_text = get_weather()
             speak(weather_text)
             
