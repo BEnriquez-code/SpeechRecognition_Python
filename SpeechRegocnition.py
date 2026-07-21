@@ -51,6 +51,24 @@ def take_command():
         except sr.RequestError:
             print("System: API unavailable.")
             return ""
+def get_recipe():
+    url = "https://www.themealdb.com/api/json/v1/1/filter.php?i=chicken_breast"
+    try:
+        recipe_response = requests.get(url).json()
+        meals = recipe_response.get('meals')
+
+        if meals:
+            recipe_names = [meal["strMeal"] for meal in meals[:10]]
+            recipe_list = ", ".join(recipe_names)
+            return f"I found some chicken breast recipes: {recipe_list}"
+        else:
+            return "I couldn't find any recipes for chicken breast."
+
+    except Exception as e:
+        print(f"Recipe API Error: {e}")
+        return "Sorry, I am unable to retrieve recipes."
+
+
 def get_weather():
     url = "https://api.open-meteo.com/v1/forecast"
 
