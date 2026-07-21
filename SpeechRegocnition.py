@@ -145,6 +145,11 @@ def run_assistant():
             recipe_text = get_recipe()
             speak(recipe_text)
 
+        elif 'nasa' in query:
+            speak('Fetching NASA Astronomy Picture of the Day..')
+            apod_text = get_nasa_picture_of_day()
+            speak(apod_text)
+
 
         elif 'time' in query:
             strTime = datetime.datetime.now().strftime("%H:%M:%S")
