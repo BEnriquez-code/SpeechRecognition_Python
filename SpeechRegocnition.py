@@ -139,6 +139,12 @@ def run_assistant():
             speak('Checking weather..')
             weather_text = get_weather()
             speak(weather_text)
+            
+        elif 'recipe' in query:
+            speak('Finding recipes...')
+            recipe_text = get_recipe()
+            speak(recipe_text)
+
 
         elif 'time' in query:
             strTime = datetime.datetime.now().strftime("%H:%M:%S")
