@@ -7,6 +7,9 @@ import os
 import pyjokes
 import requests
 import openmeteo_requests
+from dotenv import load_dotenv
+
+load_dotenv()
 
 r = sr.Recognizer()
 openmeteo = openmeteo_requests.Client()
@@ -106,7 +109,8 @@ def get_weather():
         print(e)
 
 def get_nasa_picture_of_day():
-    url = "https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY"
+    api_key = os.getenv("NASA_API_KEY", "DEMO_KEY")
+    url = f"https://api.nasa.gov/planetary/apod?api_key={api_key}"
     try:
         nasa_response = requests.get(url)
         if nasa_response.status_code == 200:
